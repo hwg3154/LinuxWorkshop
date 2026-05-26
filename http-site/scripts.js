@@ -119,13 +119,14 @@ function draw() {
   // Draw connections as flowing lines
   ctx.lineWidth = 0.8;
 
-  for (let y = 0; y < rows - 1; y++) {
-    for (let x = 0; x < cols - 1; x++) {
+  const STRIDE = 2;
+  for (let y = 0; y < rows - 1; y += STRIDE) {
+    for (let x = 0; x < cols - 1; x += STRIDE) {
       const i = y * cols + x;
       const p0 = points[i];
-      const p1 = points[i + 1];
-      const p2 = points[i + cols];
-      const p3 = points[i + cols + 1];
+      const p1 = points[i + STRIDE];
+      const p2 = points[i + cols * STRIDE];
+      const p3 = points[i + cols * STRIDE + STRIDE];
 
       if (!p0 || !p1 || !p2 || !p3) continue;
 
@@ -177,7 +178,7 @@ function draw() {
   }
 
   // Draw bright particles at high-displacement points
-  for (let i = 0; i < points.length; i++) {
+  for (let i = 0; i < points.length; i += STRIDE) {
     const p = points[i];
     const disp = Math.sqrt((p.x - p.ox) ** 2 + (p.y - p.oy) ** 2);
     if (disp < 3) continue;
